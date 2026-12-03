@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문의하기 | 한국만화인협동조합</title>
+  <meta name="description" content="최고의 브랜드 웹툰을 제작하는 한국만화인협동조합(HM COOPERATIVE)">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__logo" href="index.html" aria-label="메인으로"><img src="images/logo.png" alt="HM COOPERATIVE"></a>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul class="gnb__list">
+          <li><a class="gnb__link" data-nav="business" href="business.html">비즈니스</a></li>
+          <li><a class="gnb__link" data-nav="portfolio" href="portfolio.html">포트폴리오</a></li>
+          <li><a class="gnb__link" data-nav="about" href="about.html">회사 소개</a></li>
+          <li><a class="gnb__link" data-nav="social" href="social.html">사회 공헌</a></li>
+          <li><a class="gnb__link" data-nav="contact" href="contact.html">문의하기</a></li>
+        </ul>
+        <button class="header__search" type="button" aria-label="검색"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow">CONTACT</span>
+        <h1 class="sub-hero__title">문의하기</h1>
+        <p class="sub-hero__desc">망설이지 말고 한국만화인협동조합에 문의하세요! 여러분의 좋은 웹툰, 웹툰의 가치를 위해 저희와 함께하세요.</p>
+        <div class="sub-hero__line"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight-top">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">LOCATION</span><h2 class="title-md">오시는길</h2></div>
+        <div class="location">
+          <div class="location__map"><img src="images/Map.png" alt="한국만화인협동조합 위치 지도"></div>
+          <dl>
+            <div class="info-row"><dt>주소</dt><dd>경북 경산시 경산로44길 7 5층<small>5F, 7 Gyeongsan-ro 44-gil, Gyeongsan-si, Gyeongsangbuk-do, KOREA</small></dd></div>
+            <div class="info-row"><dt>전화번호</dt><dd><a href="tel:053-818-7171">053-818-7171</a></dd></div>
+            <div class="info-row"><dt>팩스</dt><dd>053-818-7172</dd></div>
+            <div class="info-row"><dt>이메일</dt><dd><a href="mailto:manhwaro2013@naver.com">manhwaro2013@naver.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--cream">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">INQUIRY</span>
+          <h2 class="title-md">프로젝트 문의</h2>
+          <p class="lead" style="margin-top:16px">남겨주신 내용을 확인한 뒤 빠르게 연락드리겠습니다.</p>
+        </div>
+        <form class="form-card" id="contact-form" novalidate>
+          <div class="field">
+            <span class="field__label">어떤 도움이 필요하신가요?</span>
+            <div class="chips chips--toggle chips--primary">
+              <button class="chip is-active" type="button">제작 / 기획</button>
+              <button class="chip" type="button">캐릭터 · 디자인</button>
+              <button class="chip" type="button">만화 · 출판</button>
+              <button class="chip" type="button">브랜드 웹툰</button>
+              <button class="chip" type="button">각색 · 콘티</button>
+              <button class="chip" type="button">그 외</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="f-company">기업 / 브랜드명</label><input id="f-company" name="company" placeholder="함께할 기업 또는 브랜드"></div>
+            <div class="field"><label for="f-name">담당자명</label><input id="f-name" name="name" placeholder="담당자 성함"></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="f-email">이메일</label><input id="f-email" name="email" type="email" placeholder="welcome@wel.com"></div>
+            <div class="field"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" placeholder="연락 가능한 번호"></div>
+          </div>
+          <div class="field"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="message" placeholder="문의할 내용을 자유롭게 적어주세요."></textarea></div>
+          <div class="field">
+            <label for="f-file">참고 자료 (선택)</label>
+            <input id="f-file" name="file" type="file" multiple>
+            <span class="field__help">문서 · 이미지 파일 · 파일당 30MB · 최대 5개</span>
+          </div>
+          <div class="consent">
+            <label><input type="checkbox" name="agree"> [필수] 개인정보 수집 및 이용에 동의합니다.</label>
+            <a href="#">개인정보 처리방침 보기</a>
+          </div>
+          <button class="btn-submit" type="submit">보내기 <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="form-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="footer__brand" href="index.html">
+          <strong>HM COOPERATIVE</strong>
+          <span>한국만화인협동조합</span>
+        </a>
+        <div class="sns">
+          <a href="https://blog.naver.com/nemocon2019" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="3.5" width="20" height="15" rx="4" fill="#fff"/><path d="M10 18.2l2 3 2-3z" fill="#fff"/><path d="M8 7.2h2.4l3.4 5V7.2h2.3v8.2h-2.4l-3.4-5v5H8z" fill="#111"/></svg></a>
+          <a href="https://www.youtube.com/@hmcoop5118" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8z" fill="#fff"/><path d="M10 15l5.2-3L10 9v6z" fill="#111"/></svg></a>
+          <a href="https://www.instagram.com/manhwaro2013/" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg></a>
+          <span aria-label="X (준비 중)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" fill="#fff"/></svg></span>
+        </div>
+      </div>
+      <p class="footer__info">
+        상호 한국만화인협동조합<span class="sep">|</span>주소 경북 경산시 경산로44길 7 5층<br>
+        전화 053-818-7171<span class="sep">|</span>팩스 053-818-7172<span class="sep">|</span>이메일 manhwaro2013@naver.com
+      </p>
+      <p class="footer__copy">COPYRIGHT © HM Cooperative. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
