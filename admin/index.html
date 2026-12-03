@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>문의 관리 | HM COOPERATIVE 관리자</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin" data-admin="list">
+  <div class="a-layout">
+
+    <!-- ===== 사이드바 ===== -->
+    <aside class="a-side">
+      <div class="a-brand"><strong>HM COOPERATIVE</strong><span>관리자 페이지</span></div>
+      <nav class="a-nav" aria-label="관리 메뉴">
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-dashboard.svg" alt=""></span><span>대시보드</span><em class="a-nav__soon">준비 중</em></span>
+        <a class="a-nav__item is-active" href="index.html" aria-current="page"><span class="ico"><img src="../images/admin/nav-inquiry.svg" alt=""></span><span>문의 관리</span><span class="a-nav__count" data-new-count hidden></span></a>
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-portfolio.svg" alt=""></span><span>포트폴리오 관리</span><em class="a-nav__soon">준비 중</em></span>
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-history.svg" alt=""></span><span>연혁 관리</span><em class="a-nav__soon">준비 중</em></span>
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-settings.svg" alt=""></span><span>사이트 설정</span><em class="a-nav__soon">준비 중</em></span>
+      </nav>
+      <nav class="a-nav a-nav--bottom">
+        <a class="a-nav__item" href="../index.html" target="_blank" rel="noopener"><span class="ico"><img src="../images/admin/nav-site.svg" alt=""></span><span>사이트 바로가기</span></a>
+        <button class="a-nav__item" type="button" data-logout><span class="ico"><img src="../images/admin/nav-logout.svg" alt=""></span><span>로그아웃</span></button>
+      </nav>
+    </aside>
+
+    <!-- ===== 본문 ===== -->
+    <main class="a-main">
+      <div class="a-top">
+        <div class="a-top__title">
+          <h1>문의 관리</h1>
+          <p>웹사이트 문의하기로 접수된 내용과 첨부 파일을 확인합니다.</p>
+        </div>
+        <div class="a-top__right">
+          <form class="a-search" role="search" data-search>
+            <span class="ico ico--18"><img src="../images/admin/search.svg" alt=""></span>
+            <input type="search" name="q" placeholder="기업명, 담당자, 이메일 검색" aria-label="문의 검색">
+          </form>
+          <div class="a-user"><span class="a-user__avatar">관</span>관리자</div>
+        </div>
+      </div>
+
+      <p class="a-notice" data-notice hidden></p>
+
+      <div class="a-stats">
+        <div class="a-stat"><span class="a-stat__label">전체 문의</span><span class="a-stat__value"><strong data-stat="all">-</strong>건</span></div>
+        <div class="a-stat a-stat--new"><span class="a-stat__label">신규</span><span class="a-stat__value"><strong data-stat="new">-</strong>건</span></div>
+        <div class="a-stat a-stat--checking"><span class="a-stat__label">확인 중</span><span class="a-stat__value"><strong data-stat="checking">-</strong>건</span></div>
+        <div class="a-stat a-stat--done"><span class="a-stat__label">답변 완료</span><span class="a-stat__value"><strong data-stat="done">-</strong>건</span></div>
+      </div>
+
+      <section class="a-card" aria-label="문의 목록">
+        <div class="a-toolbar">
+          <div class="a-filters" role="group" aria-label="상태 필터">
+            <button class="pill is-active" type="button" data-status="all">전체 <span data-count="all">0</span></button>
+            <button class="pill" type="button" data-status="new">신규 <span data-count="new">0</span></button>
+            <button class="pill" type="button" data-status="checking">확인 중 <span data-count="checking">0</span></button>
+            <button class="pill" type="button" data-status="done">답변 완료 <span data-count="done">0</span></button>
+          </div>
+          <div class="a-selects">
+            <select class="select" data-type-filter aria-label="문의 유형">
+              <option value="">문의 유형 전체</option>
+              <option>제작 / 기획</option>
+              <option>캐릭터 · 디자인</option>
+              <option>만화 · 출판</option>
+              <option>브랜드 웹툰</option>
+              <option>각색 · 콘티</option>
+              <option>그 외</option>
+            </select>
+            <select class="select" data-period aria-label="기간">
+              <option value="7">최근 7일</option>
+              <option value="30" selected>최근 30일</option>
+              <option value="90">최근 90일</option>
+              <option value="0">전체 기간</option>
+            </select>
+          </div>
+        </div>
+        <div class="a-table-wrap">
+          <div class="a-row a-row--head" role="row">
+            <span class="col-no">번호</span>
+            <span class="col-status">상태</span>
+            <span class="col-type">문의 유형</span>
+            <span class="col-company">기업 / 브랜드명</span>
+            <span class="col-name">담당자</span>
+            <span class="col-phone">연락처</span>
+            <span class="col-files">첨부파일</span>
+            <span class="col-date">접수일</span>
+          </div>
+          <div data-rows><p class="a-empty">불러오는 중…</p></div>
+        </div>
+        <nav class="a-pager" aria-label="페이지" data-pager></nav>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

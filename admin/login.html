@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>로그인 | HM COOPERATIVE 관리자</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin" data-admin="login" style="min-width:0">
+  <main class="login-wrap">
+    <form class="login" data-login>
+      <div class="a-brand"><strong>HM COOPERATIVE</strong><span>관리자 페이지 로그인</span></div>
+      <p class="a-notice" data-notice hidden></p>
+      <label>이메일<input type="email" name="email" autocomplete="username" required></label>
+      <label>비밀번호<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="login__msg" data-login-msg aria-live="polite"></p>
+      <button class="btn-fill" type="submit">로그인</button>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

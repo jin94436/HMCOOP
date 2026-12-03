@@ -114,22 +114,62 @@ function initChips() {
   });
 }
 
-/* 7. 문의 폼 (데모: 실제 전송 대신 안내 문구만 표시) */
+/* 7. 문의 폼 → Supabase 에 저장 (첨부 파일은 비공개 보관함에 업로드) */
 function initContactForm() {
   const form = document.querySelector('#contact-form');
   if (!form) return;
   const msg = form.querySelector('.form-msg');
+  const submitBtn = form.querySelector('.btn-submit');
+  const MAX_FILES = 5;
+  const MAX_SIZE = 30 * 1024 * 1024;
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.agree.checked) {
-      msg.textContent = '개인정보 수집 및 이용에 동의해 주세요.';
-      return;
+    const val = (name) => (form[name].value || '').trim();
+    const files = [...form.file.files];
+    const types = [...form.querySelectorAll('.chips--toggle .chip.is-active')].map((c) => c.textContent.trim());
+
+    if (!val('name') || !val('email') || !val('message')) { msg.textContent = '담당자명, 이메일, 문의 내용을 입력해 주세요.'; return; }
+    if (!form.email.checkValidity()) { msg.textContent = '이메일 주소를 다시 확인해 주세요.'; return; }
+    if (files.length > MAX_FILES) { msg.textContent = `참고 자료는 최대 ${MAX_FILES}개까지 올릴 수 있습니다.`; return; }
+    if (files.some((f) => f.size > MAX_SIZE)) { msg.textContent = '파일당 30MB 이하로 올려 주세요.'; return; }
+    if (!form.agree.checked) { msg.textContent = '개인정보 수집 및 이용에 동의해 주세요.'; return; }
+
+    const db = window.hmSupabase && window.hmSupabase();
+    if (!db) { msg.textContent = '지금은 문의를 보낼 수 없습니다. 전화(053-801-7171)나 이메일로 연락해 주세요.'; return; }
+
+    submitBtn.disabled = true;
+    msg.textContent = files.length ? '파일을 올리는 중입니다…' : '보내는 중입니다…';
+    try {
+      // 파일 이름에 한글이 있으면 저장 경로로 못 쓰므로, 경로는 영문으로 만들고 원래 이름은 따로 저장
+      const folder = new Date().toISOString().slice(0, 10) + '/' + Math.random().toString(36).slice(2, 10);
+      const uploaded = [];
+      for (const [i, f] of files.entries()) {
+        const ext = (f.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+        const path = `${folder}/${i + 1}.${ext}`;
+        const { error } = await db.storage.from(window.HM_FILE_BUCKET).upload(path, f, { contentType: f.type || undefined });
+        if (error) throw error;
+        uploaded.push({ path, name: f.name, size: f.size, type: f.type });
+      }
+      const { error } = await db.from('inquiries').insert({
+        types,
+        company: val('company') || null,
+        name: val('name'),
+        email: val('email'),
+        phone: val('phone') || null,
+        message: val('message'),
+        agreed: true,
+        files: uploaded
+      });
+      if (error) throw error;
+      msg.textContent = '문의가 접수되었습니다. 빠르게 연락드리겠습니다!';
+      form.reset();
+    } catch (err) {
+      console.error(err);
+      msg.textContent = '문의를 보내지 못했습니다. 잠시 후 다시 시도하거나 전화(053-801-7171)로 연락해 주세요.';
+    } finally {
+      submitBtn.disabled = false;
     }
-    const types = [...form.querySelectorAll('.chip.is-active')].map((c) => c.textContent.trim());
-    console.log('문의 내용', Object.fromEntries(new FormData(form)), types);
-    msg.textContent = '문의가 접수되었습니다. 빠르게 연락드리겠습니다!';
-    form.reset();
   });
 }
 

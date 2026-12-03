@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>문의 상세 | HM COOPERATIVE 관리자</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin" data-admin="detail">
+  <div class="a-layout">
+
+    <!-- ===== 사이드바 ===== -->
+    <aside class="a-side">
+      <div class="a-brand"><strong>HM COOPERATIVE</strong><span>관리자 페이지</span></div>
+      <nav class="a-nav" aria-label="관리 메뉴">
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-dashboard.svg" alt=""></span><span>대시보드</span><em class="a-nav__soon">준비 중</em></span>
+        <a class="a-nav__item is-active" href="index.html"><span class="ico"><img src="../images/admin/nav-inquiry.svg" alt=""></span><span>문의 관리</span><span class="a-nav__count" data-new-count hidden></span></a>
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-portfolio.svg" alt=""></span><span>포트폴리오 관리</span><em class="a-nav__soon">준비 중</em></span>
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-history.svg" alt=""></span><span>연혁 관리</span><em class="a-nav__soon">준비 중</em></span>
+        <span class="a-nav__item" aria-disabled="true" title="준비 중"><span class="ico"><img src="../images/admin/nav-settings.svg" alt=""></span><span>사이트 설정</span><em class="a-nav__soon">준비 중</em></span>
+      </nav>
+      <nav class="a-nav a-nav--bottom">
+        <a class="a-nav__item" href="../index.html" target="_blank" rel="noopener"><span class="ico"><img src="../images/admin/nav-site.svg" alt=""></span><span>사이트 바로가기</span></a>
+        <button class="a-nav__item" type="button" data-logout><span class="ico"><img src="../images/admin/nav-logout.svg" alt=""></span><span>로그아웃</span></button>
+      </nav>
+    </aside>
+
+    <!-- ===== 본문 ===== -->
+    <main class="a-main">
+      <div class="a-top">
+        <div class="a-top__title a-top__title--detail">
+          <a class="a-back" href="index.html"><span class="ico ico--18"><img src="../images/admin/back.svg" alt=""></span>문의 목록</a>
+          <div class="a-heading">
+            <h1>문의 상세 <span data-field="no"></span></h1>
+            <span class="badge" data-field="badge" hidden></span>
+          </div>
+        </div>
+        <div class="a-top__right">
+          <form class="a-search" role="search" data-search>
+            <span class="ico ico--18"><img src="../images/admin/search.svg" alt=""></span>
+            <input type="search" name="q" placeholder="기업명, 담당자, 이메일 검색" aria-label="문의 검색">
+          </form>
+          <div class="a-user"><span class="a-user__avatar">관</span>관리자</div>
+        </div>
+      </div>
+
+      <p class="a-notice" data-notice hidden></p>
+
+      <div data-detail hidden style="display:contents">
+        <div class="a-actions">
+          <p data-field="received"></p>
+          <div class="a-actions__btns">
+            <select class="select select--lg" data-status-select aria-label="처리 상태">
+              <option value="new">상태: 신규</option>
+              <option value="checking">상태: 확인 중</option>
+              <option value="done">상태: 답변 완료</option>
+            </select>
+            <a class="btn-fill" data-reply href="#"><span class="ico ico--18"><img src="../images/admin/mail.svg" alt=""></span>메일로 답장</a>
+          </div>
+        </div>
+
+        <div class="a-body">
+          <div class="a-col">
+            <section class="panel">
+              <div class="panel__head"><h2>문의 정보</h2></div>
+              <dl class="info-list">
+                <div><dt>문의 유형</dt><dd class="tags" data-field="types"></dd></div>
+                <div><dt>기업 / 브랜드명</dt><dd class="is-strong" data-field="company"></dd></div>
+                <div><dt>담당자명</dt><dd data-field="name"></dd></div>
+                <div><dt>이메일</dt><dd data-field="email"></dd></div>
+                <div><dt>연락처</dt><dd data-field="phone"></dd></div>
+                <div><dt>개인정보 동의</dt><dd data-field="agreed"></dd></div>
+              </dl>
+            </section>
+
+            <section class="panel">
+              <div class="panel__head"><h2>문의 내용</h2></div>
+              <p class="message" data-field="message"></p>
+            </section>
+
+            <section class="panel">
+              <div class="panel__head"><h2>관리자 메모</h2><span class="memo-state" data-memo-state aria-live="polite"></span></div>
+              <textarea class="memo" data-memo placeholder="내부 메모를 남겨주세요. (고객에게는 보이지 않습니다)" aria-label="관리자 메모"></textarea>
+            </section>
+          </div>
+
+          <div class="a-col a-col--side">
+            <section class="panel">
+              <div class="panel__head">
+                <h2>첨부 파일 <span data-field="file-count">0</span></h2>
+                <button class="btn-line btn-sm" type="button" data-download-all><span class="ico ico--16"><img src="../images/admin/download-all.svg" alt=""></span>전체 다운로드</button>
+              </div>
+              <div class="files" data-files></div>
+            </section>
+
+            <section class="panel" data-preview-panel hidden>
+              <div class="panel__head"><h2 data-preview-title>미리보기</h2></div>
+              <div class="preview" data-preview></div>
+              <div class="preview-btns">
+                <button class="btn-line" type="button" data-preview-open><span class="ico ico--18"><img src="../images/admin/open-new.svg" alt=""></span>새 탭에서 열기</button>
+                <button class="btn-fill" type="button" data-preview-download><span class="ico ico--18"><img src="../images/admin/download-white.svg" alt=""></span>다운로드</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
