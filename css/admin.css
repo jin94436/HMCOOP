@@ -123,6 +123,13 @@ a.a-nav__item:hover, button.a-nav__item:hover { background: rgba(255,255,255,.06
 }
 .btn-line { background: #fff; border: 1px solid var(--a-border); color: var(--c-ink); }
 .btn-line:hover { border-color: var(--c-gray); }
+.btn-danger {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 16px; border-radius: 10px; border: 1px solid #f0c4bf;
+  background: #fff; color: #c0392b; font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.btn-danger:hover { background: #fdecec; }
+.btn-danger:disabled { opacity: .5; cursor: default; }
 .btn-fill { background: var(--c-primary); color: #fff; }
 .btn-fill:hover { background: #003a4d; }
 .btn-sm { padding: 8px 14px 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 500; gap: 6px; }

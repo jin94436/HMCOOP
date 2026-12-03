@@ -296,6 +296,28 @@ async function initDetail() {
   memo.addEventListener('input', () => { memoState.textContent = ''; clearTimeout(timer); timer = setTimeout(saveMemo, 1200); });
   memo.addEventListener('blur', saveMemo);
 
+  // 삭제 (첨부 파일도 함께)
+  const delBtn = document.querySelector('[data-delete]');
+  delBtn.addEventListener('click', async () => {
+    const who = [r.company, r.name].filter(Boolean).join(' · ');
+    if (!confirm(`문의 #${pad(r.id)} (${who})를 삭제할까요?
+첨부 파일도 함께 지워지며 되돌릴 수 없습니다.`)) return;
+    delBtn.disabled = true;
+    const { data: gone, error: e } = await db.from('inquiries').delete().eq('id', r.id).select('id');
+    if (e || !gone || !gone.length) {
+      delBtn.disabled = false;
+      alert('삭제하지 못했습니다. ' + (e ? e.message : 'Supabase 에 삭제 권한(supabase/setup.sql)이 적용됐는지 확인해 주세요.'));
+      return;
+    }
+    const paths = (r.files || []).map((f) => f.path);
+    if (paths.length) {
+      // 권한이 없으면 오류 없이 0개만 지워지므로 개수로 확인
+      const { data: removed, error: fe } = await db.storage.from(window.HM_FILE_BUCKET).remove(paths);
+      if (fe || (removed || []).length < paths.length) alert('문의는 삭제했지만 첨부 파일 일부를 지우지 못했습니다. Supabase Storage 에서 확인해 주세요.');
+    }
+    location.replace('index.html');
+  });
+
   document.querySelector('[data-detail]').hidden = false;
   renderFiles(r.files || []);
 }

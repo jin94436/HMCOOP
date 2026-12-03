@@ -37,7 +37,7 @@ $$;
 -- 3. 접근 권한 + 규칙 (RLS) ---------------------------------
 -- 새 프로젝트는 표를 만들어도 웹에서 쓸 권한이 자동으로 안 붙으므로 직접 줍니다.
 grant insert on public.inquiries to anon, authenticated;
-grant select, update on public.inquiries to authenticated;
+grant select, update, delete on public.inquiries to authenticated;
 grant select on public.admin_users to authenticated;
 grant execute on function public.is_admin() to anon, authenticated;
 
@@ -57,6 +57,10 @@ drop policy if exists "관리자만 수정" on public.inquiries;
 create policy "관리자만 수정" on public.inquiries
   for update to authenticated using (public.is_admin()) with check (public.is_admin());
 
+drop policy if exists "관리자만 삭제" on public.inquiries;
+create policy "관리자만 삭제" on public.inquiries
+  for delete to authenticated using (public.is_admin());
+
 drop policy if exists "관리자 본인 확인" on public.admin_users;
 create policy "관리자 본인 확인" on public.admin_users
   for select to authenticated using (user_id = auth.uid());
@@ -74,6 +78,11 @@ create policy "누구나 첨부 업로드" on storage.objects
 drop policy if exists "관리자만 첨부 보기" on storage.objects;
 create policy "관리자만 첨부 보기" on storage.objects
   for select to authenticated
+  using (bucket_id = 'inquiry-files' and public.is_admin());
+
+drop policy if exists "관리자만 첨부 삭제" on storage.objects;
+create policy "관리자만 첨부 삭제" on storage.objects
+  for delete to authenticated
   using (bucket_id = 'inquiry-files' and public.is_admin());
 
 -- =========================================================
